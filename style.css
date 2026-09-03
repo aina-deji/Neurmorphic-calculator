@@ -1,122 +1,143 @@
    /** General styling values for contents **/
         :root {
-            --bg-color: #e0e5ec;
-            --main-color: #c0c5ce;
-            --shadow-light: #ffffff;
-            --shadow-dark: #A3B1C6;
-            --text-color: #3f4a56;
-            --subtledark-text-color: #BBBFC9;
-            --accent-color: #9652FF;/* For equals button */
-            --accent-text: #ffffff;
-            --border-radius: 20px;
-        }
-        /**basic resets and style for body**/
-body{
-   margin: 0;
-   padding: 0;
-   box-sizing: border-box;
-   height: 100vh;
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   background: var(--bg-color);
+    --bg-color: #e0e5ec;
+    --shadow-light: #ffffff;
+    --shadow-dark: #a3b1c6;
+    --text-color: #3f4a56;
+    --subtle-text-color: #bbbfc9;
+    --accent-color: #9652ff;
+    --accent-text: #ffffff;
+    --danger-color: #ff5757;
+    --border-radius: 20px;
+}
 
+* {
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
 }
-/**styles for general container**/
-.calculator-container{
-   display: flex;
-   gap: 15px;
-   box-shadow: 3px 3px 0 var(--shadow-dark), -1px -1px 0 var(--shadow-light);
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-   padding: 10px 2px;
-   width: 320px;
-   height: 600px;
-   overflow: hidden;
-   border-radius: var(--border-radius);
-   
-}
-/**style for calculator name**/
-.calc-name{
-   color: var(--text-color);
-   font-weight: 800;
-}
-/** display for numerical values**/
-.calculator-container #input-field{
-   box-shadow: inset 5px 7px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
-   width: 300px;
-   padding: 5px;
-   background: #E8E8E8;
-   min-height: 80px;
-   border-radius: var(--border-radius);
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   gap: 5px;
-   text-align: right;
 
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-color);
 }
-/** output for current input values**/
-#inputValue{
-   font-weight: 500;
-   font-size: 2.8rem;
-   z-index: 2;
-   color: var(--text-color);
-   white-space: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-  padding-bottom: 50px;
-}
-#output{
-   color: var(--subtledark-text-color);
-   font-size: 1.5rem;
-   font-weight: 500;
-}
-/**container for numerical keys and symbol**/
-.btn-wrapper{
-   display: grid;
-   grid-template-columns: repeat(4,1fr);
-}
-/**general styles for numerical and symbol buttons**/
-.btn-wrapper .btn{
-   background: var(--bg-color);
-   padding: 13px 17px;
-   margin: 10px;
-   border-radius: var(--border-radius);
-   box-shadow: 5px 7px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
-   border: none;
-   outline: none;
-   transition: all ease 0.5s;
-   font-weight: 700;
-   
-}
-button:hover{
-   opacity: 0.9;
-}
-.btn:active{
-   box-shadow: inset 5px 7px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
-   
-}
-.btn.equals{
-   grid-column: 2/5;
-   color: var(--accent-text);
-   background: var(--accent-color);
-}
-.btn.number{
-   font-size: 2em;
-   color: var(--text-color);
-   
-}
-.btn.operator{
-   color: var(--accent-color);
-   font-size: 1.2em;
 
+.calculator-container {
+    width: 320px;
+    height: 600px;
+    padding: 10px 2px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    overflow: hidden;
+    border-radius: var(--border-radius);
+
+    box-shadow:
+        3px 3px 0 var(--shadow-dark),
+        -1px -1px 0 var(--shadow-light);
 }
-.btn.clear{
-   color: #ff5757;
+
+.calc-name {
+    margin: 0;
+    color: var(--text-color);
+    font-weight: 800;
 }
-.btn.delete{
-   color: #ff5757;
+
+#input-field {
+    width: 300px;
+    min-height: 80px;
+    padding: 5px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    background: #e8e8e8;
+    border-radius: var(--border-radius);
+
+    box-shadow:
+        inset 5px 7px 10px var(--shadow-dark),
+        inset -5px -5px 10px var(--shadow-light);
+
+    text-align: right;
+}
+
+#inputValue {
+    padding-bottom: 50px;
+
+    color: var(--text-color);
+    font-size: 2.8rem;
+    font-weight: 500;
+
+    white-space: nowrap;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+#output {
+    color: var(--subtle-text-color);
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.btn-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.btn {
+    margin: 10px;
+    padding: 13px 17px;
+
+    background: var(--bg-color);
+    border: none;
+    outline: none;
+    border-radius: var(--border-radius);
+
+    box-shadow:
+        5px 7px 10px var(--shadow-dark),
+        -5px -5px 10px var(--shadow-light);
+
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease, box-shadow 0.1s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn:active {
+    box-shadow:
+        inset 5px 7px 10px var(--shadow-dark),
+        inset -5px -5px 10px var(--shadow-light);
+}
+
+.btn.equals {
+    grid-column: 2 / 5;
+    color: var(--accent-text);
+    background: var(--accent-color);
+}
+
+.btn.number {
+    color: var(--text-color);
+    font-size: 2em;
+}
+
+.btn.operator {
+    color: var(--accent-color);
+    font-size: 1.2em;
+}
+
+.btn.clear,
+.btn.delete {
+    color: var(--danger-color);
 }
